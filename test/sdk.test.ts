@@ -27,9 +27,7 @@ describe('SDK Initialization', () => {
       environment: 'test',
       release: '1.0.0',
       sampleRate: 0.5,
-      maxBreadcrumbs: 50,
-      beforeSend: jest.fn(),
-      beforeBreadcrumb: jest.fn()
+      maxBreadcrumbs: 50
     };
 
     const client = init(options);

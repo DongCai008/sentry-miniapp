@@ -1,16 +1,20 @@
 import { describe, it, expect, beforeEach, jest } from '@jest/globals';
 import { MiniappClient } from '../src/client';
-import { MiniappOptions } from '../src/types';
+import { MiniappClientOptions } from '../src/types';
+import { createMiniappTransport } from '../src/transports';
 import { SeverityLevel } from '@sentry/core';
 
 describe('MiniappClient', () => {
   let client: MiniappClient;
-  let options: MiniappOptions;
+  let options: MiniappClientOptions;
 
   beforeEach(() => {
     options = {
       dsn: 'https://test@sentry.io/123456',
-      debug: false
+      debug: false,
+      integrations: [],
+      stackParser: () => [],
+      transport: createMiniappTransport,
     };
     client = new MiniappClient(options);
     jest.clearAllMocks();
@@ -123,7 +127,13 @@ describe('MiniappClient', () => {
         })
       };
 
-      const client = new MiniappClient({ dsn: 'https://test@sentry.io/123' });
+      const options = {
+        dsn: 'https://test@sentry.io/123',
+        integrations: [],
+        stackParser: () => [],
+        transport: createMiniappTransport,
+      };
+      const client = new MiniappClient(options);
       const event = await client['_prepareEvent']({ message: 'test' }, {});
 
       expect(event?.contexts?.device).toEqual({
@@ -167,7 +177,13 @@ describe('MiniappClient', () => {
         })
       };
 
-      const client = new MiniappClient({ dsn: 'https://test@sentry.io/123' });
+      const options = {
+        dsn: 'https://test@sentry.io/123',
+        integrations: [],
+        stackParser: () => [],
+        transport: createMiniappTransport,
+      };
+      const client = new MiniappClient(options);
       const event = await client['_prepareEvent']({ message: 'test' }, {});
 
       expect(event?.contexts?.device).toEqual({
@@ -200,7 +216,13 @@ describe('MiniappClient', () => {
       // Mock no system info available
       (global as any).wx = {};
 
-      const client = new MiniappClient({ dsn: 'https://test@sentry.io/123' });
+      const options = {
+        dsn: 'https://test@sentry.io/123',
+        integrations: [],
+        stackParser: () => [],
+        transport: createMiniappTransport,
+      };
+      const client = new MiniappClient(options);
       const event = await client['_prepareEvent']({ message: 'test' }, {});
 
       expect(event?.contexts?.device).toEqual({
