@@ -48,6 +48,9 @@ export interface MiniappOptions {
   
   /** Whether to enable navigation breadcrumbs */
   enableNavigationBreadcrumbs?: boolean;
+
+  /** Whether to enable struture logs */
+  enableLogs?: boolean;
   
   /** Array of strings or regexes that match error URLs which should be exclusively sent to Sentry */
   allowUrls?: Array<string | RegExp>;

@@ -54,6 +54,7 @@ export {
   startSession,
   endSession,
   captureSession,
+  logger,
 } from '@sentry/core';
 
 // Export SDK specific exports
