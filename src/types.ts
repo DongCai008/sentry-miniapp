@@ -1,9 +1,9 @@
-import type { ClientOptions, BaseTransportOptions, Integration } from '@sentry/core';
+import type { ClientOptions, Options,  BaseTransportOptions } from '@sentry/core';
 
 /**
  * Configuration options for the Sentry Miniapp SDK.
  */
-export interface MiniappOptions {
+export interface BaseMiniappOptions {
   /** Sentry DSN */
   dsn?: string;
   
@@ -24,15 +24,6 @@ export interface MiniappOptions {
   
   /** Traces sample rate */
   tracesSampleRate?: number;
-  
-  /** Transport function */
-  transport?: any;
-  
-  /** Before send hook */
-  beforeSend?: any;
-  
-  /** Before breadcrumb hook */
-  beforeBreadcrumb?: any;
   
   /** Miniapp platform type */
   platform?: 'wechat' | 'alipay' | 'bytedance' | 'qq' | 'baidu' | 'dingtalk';
@@ -57,20 +48,18 @@ export interface MiniappOptions {
   
   /** Array of strings or regexes that match error URLs which should not be sent to Sentry */
   denyUrls?: Array<string | RegExp>;
-  
-  /** Integrations */
-  integrations?: Integration[];
-  
-  /** Default integrations */
-  defaultIntegrations?: Integration[];
 }
+
+/**
+ * Configuration options for the Sentry VercelEdge SDK
+ * @see @sentry/core Options for more information.
+ */
+export interface MiniappOptions extends Options<BaseTransportOptions>, BaseMiniappOptions {}
 
 /**
  * Client options for the Miniapp SDK.
  */
-export interface MiniappClientOptions extends ClientOptions<BaseTransportOptions> {
-  options?: MiniappOptions;
-}
+export interface MiniappClientOptions extends ClientOptions<BaseTransportOptions>, BaseMiniappOptions {}
 
 /**
  * All properties the report dialog supports

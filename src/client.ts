@@ -1,5 +1,6 @@
 import {
-  Client,
+  applySdkMetadata,
+  ServerRuntimeClient,
   Scope,
   getIsolationScope,
   getCurrentScope,
@@ -10,38 +11,32 @@ import type {
 } from '@sentry/core';
 
 import { sdk, appName, getSystemInfo } from './crossPlatform';
-import type { MiniappOptions, ReportDialogOptions, SendFeedbackParams } from './types';
-import { createMiniappTransport } from './transports';
+import type { MiniappClientOptions, ReportDialogOptions, SendFeedbackParams } from './types';
 import { SDK_NAME, SDK_VERSION } from './version';
 
 /**
  * The Sentry Miniapp SDK Client.
  *
- * @see MiniappOptions for documentation on configuration options.
+ * @see MiniappClientOptions for documentation on configuration options.
  * @see SentryClient for usage documentation.
  */
-export class MiniappClient extends Client<any> {
+export class MiniappClient extends ServerRuntimeClient<MiniappClientOptions> {
   /**
    * Creates a new Miniapp SDK instance.
    *
    * @param options Configuration options for this SDK.
    */
-  public constructor(options: MiniappOptions = {}) {
-    super({
-      ...options,
-      transport: options.transport || ((transportOptions: any) => {
-        return createMiniappTransport({
-          ...transportOptions,
-          headers: {},
-        });
-      }),
-    });
+  public constructor(options: MiniappClientOptions) {
+    applySdkMetadata(options, 'miniapp');
+    options._metadata = options._metadata || {};
+
+    super({ ...options });
   }
 
   /**
    * @inheritDoc
    */
-  public eventFromException(exception: any): PromiseLike<Event> {
+  public override eventFromException(exception: any): PromiseLike<Event> {
     return Promise.resolve({
       exception: {
         values: [{
@@ -53,7 +48,7 @@ export class MiniappClient extends Client<any> {
     } as Event);
   }
 
-  public eventFromMessage(message: string, level: any = 'info'): PromiseLike<Event> {
+  public override eventFromMessage(message: string, level: any = 'info'): PromiseLike<Event> {
     return Promise.resolve({
       message: message,
       level,

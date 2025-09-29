@@ -18,6 +18,7 @@ import {
   Dedupe,
   performanceIntegration,
 } from './integrations/index';
+import { createMiniappTransport } from './transports';
 import type { MiniappOptions, ReportDialogOptions, SendFeedbackParams } from './types';
 
 /**
@@ -61,9 +62,9 @@ export function init(options: MiniappOptions = {} as any): MiniappClient | undef
 
   const opts = {
     ...options,
-    integrations: options.integrations || defaultIntegrations,
+    integrations: defaultIntegrations,
     stackParser: () => [],
-    transport: options.transport,
+    transport: options.transport || createMiniappTransport,
   };
 
   // Set platform context
